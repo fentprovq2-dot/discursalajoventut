@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jordi Pujol — Discurs a la JNC · Planoles, 27 juny 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:       #1a1410;
+    --ink-mid:   #3d332a;
+    --ink-light: #7a6a5e;
+    --gold:      #9b7d3a;
+    --gold-pale: #c9a85c;
+    --cream:     #f7f3ec;
+    --parch:     #ede7da;
+    --rule:      #cfc4b0;
+    --red-estel: #c8243c;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'EB Garamond', Georgia, serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: relative;
+    background: var(--ink);
+    color: var(--cream);
+    overflow: hidden;
+    padding: 0;
+  }
+
+  .header-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 80px 40px 64px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: end;
+  }
+
+  .header-eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-pale);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .header-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .header-title {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .header-title em {
+    font-style: italic;
+    color: var(--gold-pale);
+  }
+
+  .header-meta {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    color: var(--ink-light);
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .estelada-deco {
+    flex-shrink: 0;
+    opacity: 0.12;
+    width: 120px;
+    height: 120px;
+    align-self: center;
+  }
+
+  .header-stripe {
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-pale) 50%, transparent 100%);
+  }
+
+  /* ── PROGRESS BAR ── */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    width: 0%;
+    background: var(--gold);
+    z-index: 9999;
+    transition: width 0.1s linear;
+  }
+
+  /* ── NAV LATERAL ── */
+  .side-nav {
+    position: fixed;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 100;
+  }
+
+  .side-nav a {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--rule);
+    border: 1.5px solid var(--rule);
+    transition: background 0.25s, transform 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+    position: relative;
+  }
+  .side-nav a::after {
+    content: attr(data-label);
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    white-space: nowrap;
+    color: var(--ink-mid);
+    background: var(--cream);
+    padding: 2px 7px;
+    border-radius: 3px;
+    border: 1px solid var(--rule);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .side-nav a:hover::after { opacity: 1; }
+  .side-nav a.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: scale(1.3);
+  }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 40px 120px;
+  }
+
+  /* ── SALUTACIÓ ── */
+  .salutació {
+    border-left: 2px solid var(--gold);
+    padding-left: 24px;
+    margin-bottom: 56px;
+    color: var(--ink-mid);
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.9;
+  }
+
+  /* ── SECCIONS ── */
+  .section {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    margin-bottom: 64px;
+  }
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  p {
+    margin-bottom: 1.4em;
+    font-size: 1.05rem;
+  }
+  p:last-child { margin-bottom: 0; }
+
+  /* ── LLISTA ENUMERADA ── */
+  .litany {
+    margin: 1.6em 0;
+    padding-left: 0;
+    list-style: none;
+    border-left: 2px solid var(--parch);
+  }
+  .litany li {
+    padding: 4px 0 4px 24px;
+    font-style: italic;
+    color: var(--ink-mid);
+    font-size: 1rem;
+    position: relative;
+  }
+  .litany li::before {
+    content: '—';
+    position: absolute;
+    left: 8px;
+    color: var(--rule);
+  }
+
+  /* ── TRIADA DESTACADA ── */
+  .triad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    margin: 2.4em 0;
+    border: 1px solid var(--rule);
+  }
+  .triad-item {
+    background: var(--cream);
+    padding: 28px 22px;
+    text-align: center;
+  }
+  .triad-item .word {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .triad-item .sub {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+  }
+
+  /* ── CITA DESTACADA ── */
+  blockquote {
+    margin: 2.4em 0;
+    padding: 28px 32px;
+    background: var(--parch);
+    border-left: 3px solid var(--gold);
+    font-size: 1.15rem;
+    font-style: italic;
+    line-height: 1.65;
+    color: var(--ink-mid);
+  }
+
+  /* ── FINAL ── */
+  .comiat {
+    margin: 2em 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .comiat span {
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--ink-mid);
+    padding-left: 20px;
+    position: relative;
+  }
+  .comiat span::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .visca {
+    margin-top: 48px;
+    text-align: center;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--red-estel);
+    padding: 36px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: var(--ink-light);
+    padding: 40px;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+  footer strong { color: var(--gold-pale); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 680px) {
+    .header-inner { grid-template-columns: 1fr; padding: 56px 28px 48px; }
+    .estelada-deco { display: none; }
+    main { padding: 48px 24px 80px; }
+    .triad { grid-template-columns: 1fr; }
+    .side-nav { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .section { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- NAV LATERAL -->
+<nav class="side-nav" aria-label="Navegació per seccions">
+  <a href="#inici"           data-label="Inici"           data-section="inici"></a>
+  <a href="#dedicació"       data-label="Dedicació"       data-section="dedicació"></a>
+  <a href="#construcció"     data-label="Construcció"     data-section="construcció"></a>
+  <a href="#joves"           data-label="Als joves"       data-section="joves"></a>
+  <a href="#voluntat"        data-label="Voluntat"        data-section="voluntat"></a>
+  <a href="#deures"          data-label="Deures"          data-section="deures"></a>
+  <a href="#llegat"          data-label="Llegat"          data-section="llegat"></a>
+  <a href="#missió"          data-label="Missió"          data-section="missió"></a>
+</nav>
+
+<!-- CAPÇALERA -->
+<header>
+  <div class="header-stripe"></div>
+  <div class="header-inner">
+    <div>
+      <div class="header-eyebrow">Joventut Nacionalista de Catalunya · JNC Alumni</div>
+      <h1 class="header-title">
+        Discurs a la <em>Joventut</em><br>de Catalunya
+      </h1>
+      <div class="header-meta">
+        <span>Jordi Pujol i Soley</span>
+        <span>Planoles · 27 de juny de 2026</span>
+        <span>Homenatge de la JNC i la JNC Alumni</span>
+      </div>
+    </div>
+    <svg class="estelada-deco" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <polygon points="50,5 61,35 95,35 68,57 79,91 50,70 21,91 32,57 5,35 39,35" fill="white"/>
+    </svg>
+  </div>
+</header>
+
+<!-- CONTINGUT PRINCIPAL -->
+<main>
+
+  <!-- SALUTACIÓ -->
+  <div class="salutació" id="inici">
+    Benvolgudes autoritats,<br>
+    Benvolguts militants i exmilitants de la Joventut Nacionalista de Catalunya,<br>
+    Benvolguts amics i amigues,<br>
+    Benvolguts compatriotes,<br>
+    <br>
+    Moltes gràcies.<br>
+    Moltes gràcies per aquest acte, per les vostres paraules i per la vostra presència.
+  </div>
+
+  <!-- SECCIÓ 1: L'homenatge -->
+  <section class="section" id="dedicació">
+    <div class="section-label">Una manera de servir</div>
+    <p>Però sobretot moltes gràcies perquè aquest homenatge no és només per a una persona. És un homenatge a una manera de servir Catalunya. A una manera de comprometre's amb una causa que és molt més gran que qualsevol de nosaltres.</p>
+    <p>Quan una persona arriba als noranta-sis anys, inevitablement mira enrere. Mira enrere i recorda. Recorda moments de joia, moments d'èxit, moments difícils. Encerts, errors, sacrificis, esperances. I jo avui, davant vostre, faig aquest exercici.</p>
+  </section>
+
+  <!-- SECCIÓ 2: Dedicació a Catalunya -->
+  <section class="section" id="dedicació2">
+    <div class="section-label">Tota una vida</div>
+    <p>He dedicat tota la meva vida a Catalunya. No dic una part de la meva vida, ni uns anys determinats. Dic tota la meva vida. Des de molt jove (al Tagamanent) vaig entendre que Catalunya era una nació que havia patit una gran derrota històrica. Una nació que havia vist atacades les seves institucions. Els seus drets socials i polítics. La seva llengua, la seva cultura i la seva autoestima. I vaig entendre que la meva generació tenia una obligació: aixecar-la. Aixecar-la moralment, culturalment, econòmicament i nacionalment.</p>
+    <p>Això és el que vam intentar fer. Ho vam intentar durant el franquisme i durant la transició, ho vam intentar des de la Generalitat i des de la societat civil. Perquè Catalunya no l'ha feta mai només un govern. Catalunya l'han feta les famílies. La gent.</p>
+    <ul class="litany">
+      <li>Els mestres.</li>
+      <li>Els treballadors.</li>
+      <li>Els empresaris.</li>
+      <li>Els pagesos.</li>
+      <li>Els comerciants.</li>
+      <li>Els voluntaris.</li>
+      <li>Els alcaldes.</li>
+      <li>Els joves.</li>
+      <li>I mentre als vells ens quedi energia, tota la gent gran.</li>
+    </ul>
+    <p>Catalunya l'ha fet el seu poble.</p>
+  </section>
+
+  <!-- SECCIÓ 3: Construcció nacional -->
+  <section class="section" id="construcció">
+    <div class="section-label">Construcció nacional</div>
+    <p>I aquesta és una de les primeres lliçons que voldria deixar-vos. No espereu que tot ho resolgui la política. La política és necessària, però no és suficient. Les nacions fortes són aquelles que tenen una societat forta. Quan una societat perd sentit de la responsabilitat, quan perd la cultura de l'esforç, quan perd la confiança en ella mateixa, cap govern no la pot salvar. Durant molts anys vaig parlar de construcció nacional. Alguns ho entenien només en termes institucionals. Però no n'hi ha prou.</p>
+    <p>Construir Catalunya volia dir moltes coses. Volia dir defensar la llengua, crear riquesa, cohesionar la societat, integrar les persones que arribaven de fora i formar ciutadans. Volia dir crear consciència de país, fer una nació moderna sense deixar de ser una nació. Tot això continua sent necessari avui, potser més que mai. Vivim en un món extraordinàriament complex. Un món globalitzat, tecnològic, accelerat, un món on sovint es debiliten les identitats. I en aquest món, Catalunya només tindrà futur si continua essent ella mateixa. No des de la por, ni des del tancament, ni des de la nostàlgia. Sinó des de la confiança. Una nació petita només sobreviu si té personalitat, si sap qui és. Si sap què vol ser. I si està disposada a treballar per aconseguir-ho.</p>
+  </section>
+
+  <!-- SECCIÓ 4: Als joves -->
+  <section class="section" id="joves">
+    <div class="section-label">Als més joves</div>
+    <blockquote>
+      No us deixeu arrossegar pel pessimisme. Catalunya ha superat dificultats molt més grans que les actuals. Hem viscut guerres i dictadures, hem patit persecucions, hem conegut derrotes. I tanmateix som aquí.
+    </blockquote>
+    <p>La història de Catalunya és una història de persistència, de resistència, de reconstrucció. De fe en el futur. Per això no perdeu mai la confiança en el país. Catalunya. Ara, abans i sempre.</p>
+    <p>Estimar Catalunya no consisteix a repetir consignes. Consisteix a assumir responsabilitats, a preparar-se, a treballar. Consisteix a servir. El país necessita persones preparades, persones honestes, amb sentit institucional. En el govern de Catalunya, i en tot. També en els municipis. Capaces de pensar a llarg termini. Perquè les nacions es construeixen a dècades vista, no es construeixen d'un dia per l'altre. No es construeixen a cop de titular, ni a través de les xarxes socials. Cal tornar a pensar Catalunya amb ambició, pensar-la per als nostres fills i per als nostres nets.</p>
+  </section>
+
+  <!-- SECCIÓ 5: Voluntat -->
+  <section class="section" id="voluntat">
+    <div class="section-label">Què és Catalunya</div>
+    <p>Hi ha una pregunta que m'he fet moltes vegades al llarg dels anys. Què és exactament Catalunya? Un territori? Sí. Una llengua? Sí. Una història? També. Però Catalunya és sobretot una voluntat. Una voluntat col·lectiva de ser. Una voluntat de continuïtat. Una decisió renovada generació rere generació de no desaparèixer.</p>
+    <p>Els pobles no moren només quan perden institucions, moren quan deixen de creure en si mateixos. I aquest és el risc més gran que ha tingut Catalunya en alguns moments de la seva història. No tant l'adversari exterior i les dificultats, sinó el cansament interior. La resignació. El desànim. La idea que ja no val la pena. I jo avui us dic que sí que val la pena. Catalunya continua valent la pena, la seva llengua, la seva cultura, la seva personalitat col·lectiva i la seva llibertat continuen valent la pena.</p>
+  </section>
+
+  <!-- SECCIÓ 6: Deures -->
+  <section class="section" id="deures">
+    <div class="section-label">Drets i deures</div>
+    <p>Però perquè tot això sigui possible cal una condició. Que hi hagi catalans disposats a assumir responsabilitats. Perquè una nació no és un dret gratuït, una nació és una responsabilitat. Sovint hem parlat dels drets de Catalunya, però jo avui voldria parlar dels deures dels catalans. De les nostres responsabilitats. Del deure de mantenir la llengua, de transmetre una cultura, d'integrar la gent que ve de fora i de cohesionar. Del deure de treballar bé, de servir, de no rendir-se. Sense aquests deures, els drets acaben essent paper mullat.</p>
+    <p>Al llarg de la meva vida he conegut moltes persones excepcionals. La majoria no sortiran als llibres d'història, però han estat decisives. Persones anònimes, discretes i fidels. Persones que han servit Catalunya sense esperar res a canvi. Moltes d'elles són avui aquí, i és a elles a qui vull retre homenatge. Perquè al final el que compta no és la notorietat. No és el protagonisme ni l'èxit personal. És el servei, és la contribució al bé comú.</p>
+  </section>
+
+  <!-- SECCIÓ 7: Llegat -->
+  <section class="section" id="llegat">
+    <div class="section-label">Balanç d'una vida</div>
+    <p>He viscut prou anys per veure moltes coses. He vist la por, però també l'esperança. He vist la recuperació de la Generalitat. He vist créixer una Catalunya moderna, pròspera i respectada. He vist moments d'entusiasme col·lectiu, però també he vist decepcions. Si alguna conclusió en trec de tot aquest recorregut és que Catalunya sempre ha avançat quan ha sabut combinar:</p>
+
+    <div class="triad">
+      <div class="triad-item">
+        <span class="word">Ambició</span>
+        <span class="sub">de futur</span>
+      </div>
+      <div class="triad-item">
+        <span class="word">Cohesió</span>
+        <span class="sub">i convivència</span>
+      </div>
+      <div class="triad-item">
+        <span class="word">Fe</span>
+        <span class="sub">sentit de país</span>
+      </div>
+    </div>
+
+    <p>Quan una d'aquestes tres coses falla, el país es debilita. Quan les tres caminen juntes, Catalunya és capaç de coses extraordinàries. Per això us demano que no convertiu mai els vostres adversaris en enemics, que no confongueu fermesa amb sectarisme, ni identitat amb exclusió. Que no confongueu modernitat amb desarrelament. El país necessita conviccions fortes, però també necessita generositat. Catalunya sempre ha estat una realitat plural. Diversa. Complexa. La nostra força no ha estat mai la uniformitat. Ha estat la capacitat d'integrar, de sumar, de fer sentir partícips persones molt diferents. Aquesta és una de les grans victòries històriques de Catalunya. I no la podem perdre.</p>
+    <p>Si alguna cosa voldria que es recordés de mi és molt senzilla: que he intentat servir Catalunya. Amb les meves limitacions, amb els meus errors i amb els meus encerts. Però sempre amb una convicció profunda: que Catalunya valia la pena. I continua valent la pena.</p>
+  </section>
+
+  <!-- SECCIÓ 8: Reflexió final -->
+  <section class="section" id="llegat2">
+    <div class="section-label">Una obra inacabada</div>
+    <p>I ara sí. Permeteu-me una última reflexió.</p>
+    <p>Quan una persona arriba a la meva edat ja no pensa en les properes eleccions, ni en els propers titulars. Ni tan sols en els propers anys. Pensa en allò que queda, en allò que perdura, en allò que serà útil quan nosaltres ja no hi siguem. I jo voldria que, quan passi el temps, el meu missatge es pogués resumir en poques paraules.</p>
+    <blockquote>
+      Catalunya és una obra inacabada. Ningú no la posseeix. Ningú no la representa tota ni n'és propietari. Cada generació n'és simplement dipositària. La rep, la cuida, l'enriqueix, i la transmet. Aquesta és la gran cadena de la nostra història.
+    </blockquote>
+  </section>
+
+  <!-- SECCIÓ 9: Missió -->
+  <section class="section" id="missió">
+    <div class="section-label">La missió</div>
+    <p>Nosaltres vam rebre un país ferit i vam intentar reconstruir-lo. Ara us correspon a vosaltres continuar aquesta obra. Feu-ho amb intel·ligència. Feu-ho amb coratge, amb sentit de responsabilitat, amb amor al país i amb esperança. Perquè els pobles que perden l'esperança acaben desapareixent. Catalunya no ha desaparegut en més de mil anys d'història, ni desapareixerà si hi ha homes i dones disposats a servir-la.</p>
+    <p>Aquesta és la missió que avui us confio. Que estimeu Catalunya. Que la serviu, que la defenseu, que la feu millor. Que la deixeu més forta als qui vindran després.</p>
+    <div class="comiat">
+      <span>Més culta.</span>
+      <span>Més justa.</span>
+      <span>Més cohesionada.</span>
+      <span>Més conscient de si mateixa.</span>
+    </div>
+    <p>Si ho feu, Catalunya continuarà. I si Catalunya continua, tot haurà valgut la pena.</p>
+    <p style="font-style:italic; color: var(--ink-mid);">Moltes gràcies.</p>
+
+    <div class="visca">VISCA CATALUNYA!</div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>Jordi Pujol i Soley</strong> · Homenatge de la JNC i la JNC Alumni · Planoles, 27 de juny de 2026<br>
+  <span style="margin-top:8px; display:block; opacity: 0.6;">Associació Serviol — Foment del pensament i coneixement de la societat catalana</span>
+</footer>
+
+<script>
+  // ── Barra de progrés de lectura ──
+  const bar = document.getElementById('progress-bar');
+  window.addEventListener('scroll', () => {
+    const total = document.body.scrollHeight - window.innerHeight;
+    bar.style.width = (window.scrollY / total * 100) + '%';
+  });
+
+  // ── Scroll reveal ──
+  const sections = document.querySelectorAll('.section');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  sections.forEach(s => observer.observe(s));
+
+  // ── Nav lateral activa ──
+  const navLinks = document.querySelectorAll('.side-nav a');
+  const sectionEls = [
+    document.getElementById('inici'),
+    document.getElementById('dedicació'),
+    document.getElementById('construcció'),
+    document.getElementById('joves'),
+    document.getElementById('voluntat'),
+    document.getElementById('deures'),
+    document.getElementById('llegat'),
+    document.getElementById('missió'),
+  ];
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sectionEls.forEach(el => {
+      if (el && window.scrollY >= el.offsetTop - 200) {
+        current = el.id;
+      }
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.dataset.section === current);
+    });
+  });
+
+
+</script>
+</body>
+</html>
